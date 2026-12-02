@@ -8,7 +8,7 @@ Lean 4 disproofs of three published conjectures. Each was, to our knowledge, unr
 | `VersionBParity` | Danai, Ellis and Thanatipanonda, [Generalizing OOOOOOB](https://doi.org/10.47443/dml.2026.142), Conjecture 2.2 | Two positions at n = 7. Empty piles are removed |
 | `ClawFreePrism` | Gutiérrez and Paul, [arXiv:2606.29199](https://arxiv.org/abs/2606.29199), Conjecture 7 | The triangular prism |
 
-`BlackdromeCounterexamples/Challenge` holds the statements, with deliberate `sorry`s. `BlackdromeCounterexamples/Solution` holds the proofs. Each result has a Comparator configuration in `comparator/` and a metadata file in `metadata/`.
+`BlackdromeCounterexamples/Challenge` holds the statements, with deliberate `sorry`s. `BlackdromeCounterexamples/Solution` holds the proofs. Each result has a Comparator configuration in `comparator/` and a `formalization.yaml` under `metadata/`.
 
 The formal statements and proofs were produced by an AI agent system and checked by Lean. See each metadata file for scope, limits and review.
 

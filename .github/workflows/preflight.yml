@@ -23,4 +23,4 @@ jobs:
       request_id: ${{ inputs.request_id }}
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"comparator_config_path":"comparator/${{ inputs.entry }}.json","formalization_metadata_path":"metadata/${{ inputs.entry }}.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+      options: '{"comparator_config_path":"comparator/${{ inputs.entry }}.json","formalization_metadata_path":"metadata/${{ inputs.entry }}/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
