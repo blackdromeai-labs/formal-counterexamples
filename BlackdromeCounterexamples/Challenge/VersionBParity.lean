@@ -10,7 +10,7 @@ Source: Generalizing OOOOOOB, Conjecture 2.2. https://doi.org/10.47443/dml.2026.
 
 @[expose] public section
 
-namespace Arxiv.«2605.23213».Conj22
+namespace VersionBParity
 
 /-- `MoveB G H`: `H` is obtained from `G` by one move of Version B: either remove a single token
 from some pile, or remove one token from each pile (piles that become empty disappear).
@@ -36,4 +36,4 @@ theorem conjecture_2_2_false :
     (G₁ ∈ P ↔ G₂ ∈ P) := by
   sorry
 
-end Arxiv.«2605.23213».Conj22
+end VersionBParity

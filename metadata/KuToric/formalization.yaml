@@ -50,10 +50,10 @@ review:
   notes: "Codex compared the statement with its source and recommended wording changes, which were considered. The mathematician was given the Challenge files and reported informally, through the author, that they looked fine. No written report. The author read the Challenge statement."
 
 alignment:
-  namespace: "Arxiv.«2606.12880»"
+  namespace: "KuToric"
   statements:
     - source: "Conjecture 5.4"
-      lean: "Arxiv.«2606.12880».conjecture_5_4_false"
+      lean: "KuToric.conjecture_5_4_false"
       module: "BlackdromeCounterexamples.Challenge.KuToric"
       status: proved
       note: "Proves the negation of the source conjecture."

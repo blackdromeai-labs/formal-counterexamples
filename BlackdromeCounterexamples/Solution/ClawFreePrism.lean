@@ -10,7 +10,7 @@ Source: Improved Domination-Packing Bounds in Claw-Free Cubic Graphs and Unit Di
 
 @[expose] public section
 
-namespace Arxiv.«2606.29199»
+namespace ClawFreePrism
 
 open SimpleGraph
 
@@ -43,7 +43,7 @@ def ClawFree (G : SimpleGraph V) : Prop :=
 def Bridgeless (G : SimpleGraph V) : Prop :=
   ∀ u v : V, G.Adj u v → ¬ G.IsBridge s(u, v)
 
-end Arxiv.«2606.29199»
+end ClawFreePrism
 
 end
 
@@ -59,8 +59,8 @@ instance prismDec : DecidableRel prism.Adj := fun u v =>
 lemma prism_regular : prism.IsRegularOfDegree 3 := by
   unfold IsRegularOfDegree; decide
 
-lemma prism_clawfree : Arxiv.«2606.29199».ClawFree prism := by
-  unfold Arxiv.«2606.29199».ClawFree
+lemma prism_clawfree : ClawFreePrism.ClawFree prism := by
+  unfold ClawFreePrism.ClawFree
   intro v a b c; revert a b c; fin_cases v <;> decide
 
 lemma altpath : ∀ u v : Fin 6, prism.Adj u v → ∃ a b : Fin 6,
@@ -68,7 +68,7 @@ lemma altpath : ∀ u v : Fin 6, prism.Adj u v → ∃ a b : Fin 6,
     s(u, a) ≠ s(u, v) ∧ s(a, b) ≠ s(u, v) ∧ s(b, v) ≠ s(u, v) := by
   decide
 
-lemma prism_bridgeless : Arxiv.«2606.29199».Bridgeless prism := by
+lemma prism_bridgeless : ClawFreePrism.Bridgeless prism := by
   intro u v h
   obtain ⟨a, b, h1, h2, h3, n1, n2, n3⟩ := altpath u v h
   have e1 : (prism.deleteEdges {s(u, v)}).Adj u a := by
@@ -89,10 +89,10 @@ lemma pack_aux : ∀ S : Finset (Fin 6), 2 ≤ S.card →
     ∃ u ∈ S, ∃ v ∈ S, u ≠ v ∧ (prism.Adj u v ∨ ∃ w, prism.Adj u w ∧ prism.Adj w v) := by
   decide
 
-lemma prism_dom : 2 ≤ Arxiv.«2606.29199».dominationNumber prism := by
-  unfold Arxiv.«2606.29199».dominationNumber
+lemma prism_dom : 2 ≤ ClawFreePrism.dominationNumber prism := by
+  unfold ClawFreePrism.dominationNumber
   have hne : ({k : ℕ | ∃ S : Finset (Fin 6), S.card = k ∧
-      Arxiv.«2606.29199».IsDominatingSet prism S}).Nonempty :=
+      ClawFreePrism.IsDominatingSet prism S}).Nonempty :=
     ⟨6, Finset.univ, by simp, fun v => Or.inl (Finset.mem_univ v)⟩
   apply le_csInf hne
   rintro k ⟨S, rfl, hS⟩
@@ -102,10 +102,10 @@ lemma prism_dom : 2 ≤ Arxiv.«2606.29199».dominationNumber prism := by
   · exact hv h
   · exact hn u hu hadj
 
-lemma prism_pack : Arxiv.«2606.29199».packingNumber prism ≤ 1 := by
-  unfold Arxiv.«2606.29199».packingNumber
+lemma prism_pack : ClawFreePrism.packingNumber prism ≤ 1 := by
+  unfold ClawFreePrism.packingNumber
   apply csSup_le
-  · exact ⟨0, ∅, rfl, by simp [Arxiv.«2606.29199».IsPacking]⟩
+  · exact ⟨0, ∅, rfl, by simp [ClawFreePrism.IsPacking]⟩
   rintro k ⟨S, rfl, hS⟩
   by_contra hlt
   obtain ⟨u, hu, v, hv, huv, h⟩ := pack_aux S (by omega)
@@ -116,7 +116,7 @@ lemma prism_pack : Arxiv.«2606.29199».packingNumber prism ≤ 1 := by
 
 public section
 
-namespace Arxiv.«2606.29199»
+namespace ClawFreePrism
 
 /-- Conjecture 7 of Gutiérrez and Paul, arXiv:2606.29199, is false as stated. The triangular prism has domination number 2 and packing number 1. -/
 theorem conjecture_7_false :
@@ -129,4 +129,4 @@ theorem conjecture_7_false :
   have := prism_pack
   omega
 
-end Arxiv.«2606.29199»
+end ClawFreePrism

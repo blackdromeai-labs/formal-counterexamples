@@ -10,7 +10,7 @@ Source: Generalizing OOOOOOB, Conjecture 2.2. https://doi.org/10.47443/dml.2026.
 
 @[expose] public section
 
-namespace Arxiv.«2605.23213».Conj22
+namespace VersionBParity
 
 /-- `MoveB G H`: `H` is obtained from `G` by one move of Version B: either remove a single token
 from some pile, or remove one token from each pile (piles that become empty disappear).
@@ -26,11 +26,11 @@ tokens, on multisets of positive piles there is exactly one such set. -/
 def IsPSetB (P : Set (Multiset ℕ)) : Prop :=
   ∀ G, G ∈ P ↔ ∀ H, MoveB G H → ∃ J, MoveB H J ∧ J ∈ P
 
-end Arxiv.«2605.23213».Conj22
+end VersionBParity
 
 end
 
-open Arxiv.«2605.23213».Conj22
+open VersionBParity
 
 namespace Aux
 
@@ -490,7 +490,7 @@ end Aux
 
 public section
 
-namespace Arxiv.«2605.23213».Conj22
+namespace VersionBParity
 
 open Aux in
 /-- Conjecture 2.2 of Danai, Ellis and Thanatipanonda is false at n = 7. Empty piles disappear. -/
@@ -519,4 +519,4 @@ theorem conjecture_2_2_false :
     (by intro i h1 h2; rw [count_ms, count_ms]; interval_cases i <;> rfl)
   exact hG2 (this.1 hG1)
 
-end Arxiv.«2605.23213».Conj22
+end VersionBParity

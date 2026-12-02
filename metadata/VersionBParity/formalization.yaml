@@ -50,10 +50,10 @@ review:
   notes: "Codex compared the statement with its source and recommended wording changes, which were considered. The mathematician was given the Challenge files and reported informally, through the author, that they looked fine. No written report. The author read the Challenge statement."
 
 alignment:
-  namespace: "Arxiv.«2605.23213».Conj22"
+  namespace: "VersionBParity"
   statements:
     - source: "Conjecture 2.2"
-      lean: "Arxiv.«2605.23213».Conj22.conjecture_2_2_false"
+      lean: "VersionBParity.conjecture_2_2_false"
       module: "BlackdromeCounterexamples.Challenge.VersionBParity"
       status: proved
       note: "Proves the negation of the source conjecture."

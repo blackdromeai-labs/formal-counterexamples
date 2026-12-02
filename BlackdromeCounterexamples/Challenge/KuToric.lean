@@ -10,7 +10,7 @@ Source: Monochromatic k in a row, Conjecture 5.4. https://arxiv.org/abs/2606.128
 
 @[expose] public section
 
-namespace Arxiv.«2606.12880»
+namespace KuToric
 
 /-- The directions of the $k$-lines of the toric board $(\mathbb{Z}/k\mathbb{Z})^2$: the nonzero
 vectors in $\{-1,0,1\}^2$, as in Definition 2.2 of the source. -/
@@ -34,4 +34,4 @@ theorem conjecture_5_4_false :
     ¬ ∃ A : Finset (ZMod k × ZMod k), A.card ≤ 2 * k + 2 ∧ MeetsEveryLineAtLeastTwice k A := by
   sorry
 
-end Arxiv.«2606.12880»
+end KuToric

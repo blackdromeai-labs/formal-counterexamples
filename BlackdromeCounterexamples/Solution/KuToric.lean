@@ -10,7 +10,7 @@ Source: Monochromatic k in a row, Conjecture 5.4. https://arxiv.org/abs/2606.128
 
 @[expose] public section
 
-namespace Arxiv.«2606.12880»
+namespace KuToric
 
 /-- The directions of the $k$-lines of the toric board $(\mathbb{Z}/k\mathbb{Z})^2$: the nonzero
 vectors in $\{-1,0,1\}^2$, as in Definition 2.2 of the source. -/
@@ -28,7 +28,7 @@ def IsLine (k : ℕ) (L : Finset (ZMod k × ZMod k)) : Prop :=
 def MeetsEveryLineAtLeastTwice (k : ℕ) (A : Finset (ZMod k × ZMod k)) : Prop :=
   ∀ L : Finset (ZMod k × ZMod k), IsLine k L → 2 ≤ (L ∩ A).card
 
-end Arxiv.«2606.12880»
+end KuToric
 
 end
 
@@ -44,7 +44,7 @@ theorem witness_meets : ∀ p : ZMod 6 × ZMod 6,
 
 public section
 
-namespace Arxiv.«2606.12880»
+namespace KuToric
 
 /-- Conjecture 5.4 of Ku, arXiv:2606.12880, is false. The counterexample is at k = 6: a 14-point set meets every toric line at least twice. -/
 theorem conjecture_5_4_false :
@@ -56,4 +56,4 @@ theorem conjecture_5_4_false :
   refine witness_meets p _ ?_
   interval_cases a <;> interval_cases b <;> revert hab <;> decide
 
-end Arxiv.«2606.12880»
+end KuToric

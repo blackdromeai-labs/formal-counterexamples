@@ -10,7 +10,7 @@ Source: Improved Domination-Packing Bounds in Claw-Free Cubic Graphs and Unit Di
 
 @[expose] public section
 
-namespace Arxiv.«2606.29199»
+namespace ClawFreePrism
 
 open SimpleGraph
 
@@ -50,4 +50,4 @@ theorem conjecture_7_false :
     4 * dominationNumber G ≤ 5 * packingNumber G := by
   sorry
 
-end Arxiv.«2606.29199»
+end ClawFreePrism

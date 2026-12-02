@@ -2,7 +2,7 @@
   "challenge_module": "BlackdromeCounterexamples.Challenge.KuToric",
   "solution_module": "BlackdromeCounterexamples.Solution.KuToric",
   "theorem_names": [
-    "Arxiv.«2606.12880».conjecture_5_4_false"
+    "KuToric.conjecture_5_4_false"
   ],
   "definition_names": [],
   "permitted_axioms": [
