@@ -1,0 +1,59 @@
+version: "v0.4"
+
+project:
+  name: "Counterexample to the Version B parity conjecture for OOOOOOB"
+  description: "Conjecture 2.2 of Danai, Ellis and Thanatipanonda is false at n = 7. Empty piles disappear. Disproves the stated bound at n = 7, under the reading that piles reaching zero are removed. Does not rule out a larger bound."
+  authors: ["Atul Saxena"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Atul Saxena"]
+
+classification:
+  arxiv: [math.CO]
+  msc2020: ["91A46"]
+
+sources:
+  - title: "Counterexample presented in this formalization: Counterexample to the Version B parity conjecture for OOOOOOB"
+    type: original-proof
+    relationship: other
+    note: "Original to our knowledge, after a bounded search on 2026-12-02. Not an exhaustive priority claim."
+  - title: "Generalizing OOOOOOB"
+    authors: ["Alon Danai", "Paul Ellis", "Thotsaporn Thanatipanonda"]
+    id: "https://doi.org/10.47443/dml.2026.142"
+    location: "Conjecture 2.2"
+    relationship: background
+
+related_formalizations:
+  - id: "https://github.com/the-omega-institute/trureturing/pull/6846"
+    relationship: other
+    note: "Refutes the separate Conjecture 2.1 of the preprint for the same game."
+
+status:
+  scope: "Disproves the stated bound at n = 7, under the reading that piles reaching zero are removed. Does not rule out a larger bound."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["Claude Sonnet", "Claude Opus", "Claude Fable", "gpt-6.1-sol", "gpt-6.1-terra"]
+      framework: "Blackdrome agents"
+      tool_setup: "AI agents wrote the formal statement and the proof; Lean checked the proof."
+  notes: "The statement and proof were produced by an AI agent system. The models listed were used in the run as a whole; the records available do not show which one produced this entry. Claude and Codex also prepared this package."
+
+fidelity:
+  divergences: "The conjecture is stated as a negated universal. Piles reaching zero are removed, following the calculations in the paper. No other known divergence."
+
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex (automated statement review)", "A mathematician who asked to remain anonymous"]
+  notes: "Codex compared the statement with its source and recommended wording changes, which were considered. The mathematician was given the Challenge files and reported informally, through the author, that they looked fine. No written report. The author read the Challenge statement."
+
+alignment:
+  namespace: "Arxiv.«2605.23213».Conj22"
+  statements:
+    - source: "Conjecture 2.2"
+      lean: "Arxiv.«2605.23213».Conj22.conjecture_2_2_false"
+      module: "BlackdromeCounterexamples.Challenge.VersionBParity"
+      status: proved
+      note: "Proves the negation of the source conjecture."

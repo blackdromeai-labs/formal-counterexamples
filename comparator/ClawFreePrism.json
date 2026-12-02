@@ -1,0 +1,13 @@
+{
+  "challenge_module": "BlackdromeCounterexamples.Challenge.ClawFreePrism",
+  "solution_module": "BlackdromeCounterexamples.Solution.ClawFreePrism",
+  "theorem_names": [
+    "Arxiv.«2606.29199».conjecture_7_false"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,40 @@
+name: Comparator
+# Manual only, to save Actions minutes.
+on:
+  workflow_dispatch:
+    inputs:
+      entries:
+        description: JSON list of entries to judge
+        default: '["KuToric", "VersionBParity", "ClawFreePrism"]'
+permissions:
+  contents: read
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        entry: ${{ fromJSON(inputs.entries) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan and bubblewrap
+        run: |
+          sudo apt-get update && sudo apt-get install -y bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Judge with Lean, NanoDa and con-ron
+        run: |
+          lake exe cache get
+          prefix=$(lean --print-prefix)
+          python3 - "$prefix" <<'PY'
+          import json, sys
+          c = json.load(open("comparator/${{ matrix.entry }}.json"))
+          c.pop("enable_nanoda", None)
+          c["external_kernels"] = {"nanoda": [sys.argv[1] + "/bin/nanoda_bin"], "con-ron": [sys.argv[1] + "/bin/con-ron"]}
+          json.dump(c, open("/tmp/config.json", "w"))
+          PY
+          lake comparator --config /tmp/config.json

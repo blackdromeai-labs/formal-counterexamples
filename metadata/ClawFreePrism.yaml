@@ -1,0 +1,56 @@
+version: "v0.4"
+
+project:
+  name: "The triangular prism and a domination-packing conjecture"
+  description: "Conjecture 7 of Gutiérrez and Paul, arXiv:2606.29199, is false as stated. The triangular prism has domination number 2 and packing number 1. Disproves the statement with no exceptions allowed, using one 6-vertex graph. Does not rule out the bound with finitely many exceptions or an additive constant."
+  authors: ["Atul Saxena"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Atul Saxena"]
+
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C69"]
+
+sources:
+  - title: "Counterexample presented in this formalization: The triangular prism and a domination-packing conjecture"
+    type: original-proof
+    relationship: other
+    note: "Original to our knowledge, after a bounded search on 2026-12-02. Not an exhaustive priority claim."
+  - title: "Improved Domination-Packing Bounds in Claw-Free Cubic Graphs and Unit Disk Graphs"
+    authors: ["Juan Gutiérrez", "Kaustav Paul"]
+    id: "https://arxiv.org/abs/2606.29199v1"
+    location: "Conjecture 7"
+    relationship: background
+
+related_formalizations: []
+
+status:
+  scope: "Disproves the statement with no exceptions allowed, using one 6-vertex graph. Does not rule out the bound with finitely many exceptions or an additive constant."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["Claude Sonnet", "Claude Opus", "Claude Fable", "gpt-6.1-sol", "gpt-6.1-terra"]
+      framework: "Blackdrome agents"
+      tool_setup: "AI agents wrote the formal statement and the proof; Lean checked the proof."
+  notes: "The statement and proof were produced by an AI agent system. The models listed were used in the run as a whole; the records available do not show which one produced this entry. Claude and Codex also prepared this package."
+
+fidelity:
+  divergences: "The conjecture is stated as a negated universal. No other known divergence."
+
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex (automated statement review)", "A mathematician who asked to remain anonymous"]
+  notes: "Codex compared the statement with its source and recommended wording changes, which were considered. The mathematician was given the Challenge files and reported informally, through the author, that they looked fine. No written report. The author read the Challenge statement."
+
+alignment:
+  namespace: "Arxiv.«2606.29199»"
+  statements:
+    - source: "Conjecture 7"
+      lean: "Arxiv.«2606.29199».conjecture_7_false"
+      module: "BlackdromeCounterexamples.Challenge.ClawFreePrism"
+      status: proved
+      note: "Proves the negation of the source conjecture."

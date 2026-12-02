@@ -1,0 +1,59 @@
+version: "v0.4"
+
+project:
+  name: "Counterexample to Ku's Conjecture 5.4 on toric boards"
+  description: "Conjecture 5.4 of Ku, arXiv:2606.12880, is false. The counterexample is at k = 6: a 14-point set meets every toric line at least twice. Disproves the universal statement via k = 6. Does not address other k, or Conjectures 5.1 to 5.3."
+  authors: ["Atul Saxena"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Atul Saxena"]
+
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05D05"]
+
+sources:
+  - title: "Counterexample presented in this formalization: Counterexample to Ku's Conjecture 5.4 on toric boards"
+    type: original-proof
+    relationship: other
+    note: "Original to our knowledge, after a bounded search on 2026-12-02. Not an exhaustive priority claim."
+  - title: "Monochromatic k in a row"
+    authors: ["Kuo-Han Ku"]
+    id: "https://arxiv.org/abs/2606.12880v1"
+    location: "Conjecture 5.4"
+    relationship: background
+
+related_formalizations:
+  - id: "https://github.com/the-omega-institute/trureturing/pull/26351"
+    relationship: other
+    note: "Proves the separate exact-two Conjecture 5.3 from the same paper."
+
+status:
+  scope: "Disproves the universal statement via k = 6. Does not address other k, or Conjectures 5.1 to 5.3."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["Claude Sonnet", "Claude Opus", "Claude Fable", "gpt-6.1-sol", "gpt-6.1-terra"]
+      framework: "Blackdrome agents"
+      tool_setup: "AI agents wrote the formal statement and the proof; Lean checked the proof."
+  notes: "The statement and proof were produced by an AI agent system. The models listed were used in the run as a whole; the records available do not show which one produced this entry. Claude and Codex also prepared this package."
+
+fidelity:
+  divergences: "The conjecture is stated as a negated universal. No other known divergence."
+
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex (automated statement review)", "A mathematician who asked to remain anonymous"]
+  notes: "Codex compared the statement with its source and recommended wording changes, which were considered. The mathematician was given the Challenge files and reported informally, through the author, that they looked fine. No written report. The author read the Challenge statement."
+
+alignment:
+  namespace: "Arxiv.«2606.12880»"
+  statements:
+    - source: "Conjecture 5.4"
+      lean: "Arxiv.«2606.12880».conjecture_5_4_false"
+      module: "BlackdromeCounterexamples.Challenge.KuToric"
+      status: proved
+      note: "Proves the negation of the source conjecture."

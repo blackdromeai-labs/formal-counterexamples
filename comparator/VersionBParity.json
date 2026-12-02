@@ -1,0 +1,13 @@
+{
+  "challenge_module": "BlackdromeCounterexamples.Challenge.VersionBParity",
+  "solution_module": "BlackdromeCounterexamples.Solution.VersionBParity",
+  "theorem_names": [
+    "Arxiv.«2605.23213».Conj22.conjecture_2_2_false"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
